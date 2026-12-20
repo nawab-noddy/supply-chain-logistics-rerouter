@@ -1,0 +1,54 @@
+{
+  "incident_id": "INC-001",
+  "original_incident_summary": "CRITICAL DISRUPTION: Cargo container SH-4002 is stranded outside the Port of Seattle due to an active worker strike. The vessel is carrying 550 tons of industrial electronics originally scheduled for delivery to WH-WEST-202. The shipment contains perishable cooling components and cannot sustain delays exceeding 72 hours.",
+  "parsed_metadata": {
+    "shipment_id": "SH-4002",
+    "cargo_weight_tons": "550",
+    "cargo_type": "industrial electronics",
+    "target_warehouse_id": "WH-WEST-202",
+    "has_perishables": "True",
+    "maximum_tolerable_delay_hours": 72
+  },
+  "rag_validation_rules_applied": [
+    "Any alternative route exceeding 120 hours of total added transit delay must be ",
+    "classified as CRITICAL_DELAY.",
+    "",
+    "Cargo exceeding 500 tons and routed through Port-South requires a ",
+    "WAREHOUSE_FIT_CHECK."
+  ],
+  "routes_evaluated": [
+    {
+      "route_id": "ROUTE-WEST-01",
+      "decision": "REJECTED",
+      "reason": "did not meet constraints"
+    },
+    {
+      "route_id": "ROUTE-SOUTH-02",
+      "decision": "OPTIMAL_PATH_FOUND",
+      "reason": "selected as optimal"
+    },
+    {
+      "route_id": "ROUTE-CENTRAL-03",
+      "decision": "REJECTED",
+      "reason": "did not meet constraints"
+    }
+  ],
+  "final_selected_route": {
+    "route_id": "ROUTE-SOUTH-02",
+    "alternative_port": "Port-South",
+    "warehouse_id": "WH-SOUTH-303",
+    "added_delay_hours": 72
+  },
+  "queried_warehouse_metrics": {
+    "warehouse_name": "Southern Distribution Hub",
+    "current_utilization_pct": 72,
+    "operational_status": "ACTIVE",
+    "risk_tier": "NORMAL"
+  },
+  "graph_routing_metadata": {
+    "loops_executed": 1,
+    "final_decision_state": "OPTIMAL_PATH_FOUND",
+    "reroute_impact_score": 0
+  },
+  "final_operations_brief": "The incident (INC‑001) was resolved by selecting the optimal path, routing shipments via **ROUTE‑SOUTH‑02** to **Port‑South** and the **Southern Distribution Hub (WH‑SOUTH‑303)**. This reroute adds a 72‑hour delay but incurs no impact score, and the warehouse remains active with 72% utilization and a normal risk tier."
+}
